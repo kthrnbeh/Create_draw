@@ -162,6 +162,7 @@ const lessonGuideCanvas = getRequiredElement<HTMLCanvasElement>("#lessonGuideCan
 const lessonGuideContext = getCanvasContext(lessonGuideCanvas);
 const exportWithReferenceButton = getRequiredElement<HTMLButtonElement>("#exportWithReferenceButton");
 const undoButton = getRequiredElement<HTMLButtonElement>("#undoButton");
+const pageThemeButton = getRequiredElement<HTMLButtonElement>("#pageThemeButton");
 const redoButton = getRequiredElement<HTMLButtonElement>("#redoButton");
 const canvasUndoButton = getRequiredElement<HTMLButtonElement>("#canvasUndoButton");
 const canvasRedoButton = getRequiredElement<HTMLButtonElement>("#canvasRedoButton");
@@ -2744,6 +2745,30 @@ navigatorCanvas.addEventListener("keydown", (event: KeyboardEvent) => {
 
 undoButton.addEventListener("click", () => {
   if (historyIndex > 0) void restoreCanvas(historyIndex - 1);
+});
+
+function setPageTheme(theme: "light" | "dark"): void {
+  const isDark = theme === "dark";
+  document.documentElement.dataset.pageTheme = theme;
+  pageThemeButton.textContent = isDark ? "☀ Light" : "🌙 Dark";
+  pageThemeButton.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} page theme`);
+  pageThemeButton.setAttribute("aria-pressed", String(isDark));
+  try {
+    localStorage.setItem("create-draw-page-theme", theme);
+  } catch {
+    // The theme still works for this page if storage is unavailable.
+  }
+}
+
+let savedPageTheme: "light" | "dark" = "light";
+try {
+  savedPageTheme = localStorage.getItem("create-draw-page-theme") === "dark" ? "dark" : "light";
+} catch {
+  // Use the light theme when storage is unavailable.
+}
+setPageTheme(savedPageTheme);
+pageThemeButton.addEventListener("click", () => {
+  setPageTheme(document.documentElement.dataset.pageTheme === "dark" ? "light" : "dark");
 });
 
 redoButton.addEventListener("click", () => {

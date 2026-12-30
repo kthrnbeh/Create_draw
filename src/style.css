@@ -30,6 +30,62 @@ body {
     #f7f5f0;
 }
 
+:root[data-page-theme="dark"] {
+  color: #eeeae4;
+  background: #17191d;
+  --ink: #eeeae4;
+  --muted: #aaa8a4;
+  --soft-line: #373a40;
+}
+
+:root[data-page-theme="dark"] body {
+  color: #eeeae4;
+  background:
+    radial-gradient(ellipse at 82% 2%, rgba(82, 70, 62, 0.22), transparent 34rem),
+    #17191d;
+}
+
+:root[data-page-theme="dark"] .topbar,
+:root[data-page-theme="dark"] .control-group,
+:root[data-page-theme="dark"] .learn-workspace,
+:root[data-page-theme="dark"] .navigator-panel,
+:root[data-page-theme="dark"] .tracing-workbench {
+  border-color: #373a40;
+}
+
+:root[data-page-theme="dark"] .topbar,
+:root[data-page-theme="dark"] .tool-panel,
+:root[data-page-theme="dark"] .canvas-toolbar,
+:root[data-page-theme="dark"] .canvas-footer,
+:root[data-page-theme="dark"] .section-label,
+:root[data-page-theme="dark"] .control-label,
+:root[data-page-theme="dark"] .panel-heading h1,
+:root[data-page-theme="dark"] .learn-workspace-header h2 {
+  color: #eeeae4;
+}
+
+:root[data-page-theme="dark"] .learn-workspace,
+:root[data-page-theme="dark"] .navigator-panel,
+:root[data-page-theme="dark"] .tracing-workbench {
+  background: #22252a;
+}
+
+:root[data-page-theme="dark"] .control-select,
+:root[data-page-theme="dark"] .layer-action-button,
+:root[data-page-theme="dark"] .viewport-button,
+:root[data-page-theme="dark"] .tool-picker-toggle,
+:root[data-page-theme="dark"] .clear-menu-panel {
+  border-color: #42464e;
+  background-color: #2b2e34;
+  color: #eeeae4;
+}
+
+:root[data-page-theme="dark"] .button-quiet:hover:not(:disabled),
+:root[data-page-theme="dark"] .viewport-button:hover:not(:disabled) {
+  background: #383b42;
+  color: #fff;
+}
+
 button,
 input {
   font: inherit;
