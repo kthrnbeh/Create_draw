@@ -120,6 +120,7 @@ const undoButton = getRequiredElement("#undoButton");
 const redoButton = getRequiredElement("#redoButton");
 const canvasUndoButton = getRequiredElement("#canvasUndoButton");
 const canvasRedoButton = getRequiredElement("#canvasRedoButton");
+const canvasHandButton = getRequiredElement("#canvasHandButton");
 const clearActiveLayerButton = getRequiredElement("#clearActiveLayerButton");
 const clearAllArtworkButton = getRequiredElement("#clearAllArtworkButton");
 const clearConfirmation = getRequiredElement("#clearConfirmation");
@@ -880,7 +881,12 @@ function setActiveTool(tool) {
         button.setAttribute("aria-pressed", String(selected));
     }
     updateCanvasCursor();
+    canvasHandButton.classList.toggle("is-selected", tool === "hand");
+    canvasHandButton.setAttribute("aria-pressed", String(tool === "hand"));
 }
+canvasHandButton.addEventListener("click", () => {
+    setActiveTool(activeTool === "hand" ? lastDrawingTool : "hand");
+});
 paintBucketQuickButton.addEventListener("click", () => setActiveTool("bucket"));
 bucketFillStyle.addEventListener("change", () => {
     bucketSecondaryColorControl.hidden = bucketFillStyle.value !== "gradient";
@@ -2137,7 +2143,8 @@ canvas.addEventListener("pointerdown", (event) => {
             return;
         }
     }
-    if (event.button !== 0 ||
+    const middleButtonPan = event.button === 1;
+    if ((event.button !== 0 && !middleButtonPan) ||
         isFilling ||
         isHistoryRestoring ||
         isProjectLoading ||
@@ -2145,7 +2152,7 @@ canvas.addEventListener("pointerdown", (event) => {
         return;
     event.preventDefault();
     canvasViewport.focus({ preventScroll: true });
-    if (activeTool === "hand" || isSpaceHandActive) {
+    if (middleButtonPan || activeTool === "hand" || isSpaceHandActive) {
         canvas.setPointerCapture(event.pointerId);
         isPanning = true;
         panPointerId = event.pointerId;
@@ -2729,6 +2736,16 @@ document.addEventListener("keydown", (event) => {
         event.preventDefault();
         isSpaceHandActive = true;
         updateCanvasCursor();
+    }
+    if (event.key.toLowerCase() === "h" &&
+        !event.ctrlKey &&
+        !event.metaKey &&
+        !event.altKey &&
+        !isEditingText &&
+        !(event.target instanceof HTMLElement && event.target.closest("button"))) {
+        event.preventDefault();
+        setActiveTool(activeTool === "hand" ? lastDrawingTool : "hand");
+        return;
     }
     const isApple = navigator.userAgent.includes("Mac");
     const modifierPressed = isApple ? event.metaKey : event.ctrlKey;

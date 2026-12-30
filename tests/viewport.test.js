@@ -31,7 +31,7 @@ test("clamps zoom to the supported range", () => {
   viewport.zoomAt(0.01, { x: 50, y: 50 }, { width: 100, height: 100 });
   assert.equal(viewport.zoom, MIN_ZOOM);
 
-  viewport.zoomAt(9, { x: 50, y: 50 }, { width: 100, height: 100 });
+  viewport.zoomAt(99, { x: 50, y: 50 }, { width: 100, height: 100 });
   assert.equal(viewport.zoom, MAX_ZOOM);
 });
 
@@ -71,7 +71,7 @@ test("centers a navigator-selected artwork point in the viewport", () => {
   assert.equal(viewport.panY, 200);
 });
 
-test("maps the visible region correctly at 25%, 100%, and 400% zoom", () => {
+test("maps the visible region correctly across the supported zoom range", () => {
   const viewport = new Viewport();
   const viewportSize = { width: 900, height: 600 };
   const artworkSize = { width: 1200, height: 800 };
