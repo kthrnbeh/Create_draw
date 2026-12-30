@@ -979,8 +979,15 @@ a:focus-visible {
   padding: 6px 2px 0;
 }
 
+.canvas-panels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
+}
+
 .navigator-panel {
-  align-self: flex-end;
+  margin-left: auto;
   width: min(100%, 230px);
   margin-top: 2px;
   border: 1px solid #ebe7df;
@@ -1272,8 +1279,9 @@ footer {
 }
 
 .learn-workspace {
-  width: min(940px, 100%);
-  margin: 0 auto 22px;
+  flex: 1 1 440px;
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: 22px;
   border: 1px solid rgba(89, 84, 76, 0.13);
   border-radius: 16px;

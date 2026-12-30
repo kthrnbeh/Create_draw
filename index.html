@@ -351,55 +351,57 @@
             <p>Tip: Hold and drag to draw. Hold Space and drag to pan. Ctrl/Command + wheel zooms.</p>
             <span id="canvasMessage" role="status" aria-live="polite"></span>
           </div>
-          <details class="navigator-panel" id="navigatorPanel" open>
-            <summary>Mini-map navigator</summary>
-            <div class="navigator-content">
-              <canvas id="navigatorCanvas" width="240" height="160" aria-label="Canvas mini-map. Click or drag to navigate." tabindex="0"></canvas>
-              <button class="text-button" id="navigatorResetButton" type="button">Reset view</button>
-            </div>
-          </details>
+          <div class="canvas-panels">
+            <section class="learn-workspace" id="learnWorkspace" aria-labelledby="learnWorkspaceTitle" hidden>
+              <div class="learn-workspace-header">
+                <div>
+                  <span class="eyebrow">GUIDED PRACTICE</span>
+                  <h2 id="learnWorkspaceTitle">Learn to Draw</h2>
+                  <p id="learnWorkspaceDescription">Choose an original starter lesson or learn from an image in My Images.</p>
+                </div>
+              </div>
+              <div class="lesson-catalog" id="lessonCatalog" aria-label="Starter drawing lessons"></div>
+              <section class="active-lesson" id="activeLesson" aria-live="polite" hidden>
+                <div class="lesson-progress-heading">
+                  <div>
+                    <span class="eyebrow" id="lessonProgressText">Step 1 of 6</span>
+                    <h3 id="lessonStageHeading">Observe</h3>
+                  </div>
+                  <progress id="lessonProgressBar" max="6" value="1" aria-label="Lesson progress"></progress>
+                </div>
+                <p class="lesson-instruction" id="lessonInstruction"></p>
+                <p class="lesson-hint" id="lessonHint" hidden></p>
+                <div class="lesson-stage-actions">
+                  <button class="layer-action-button" id="showOriginalButton" type="button">Show Original</button>
+                  <button class="layer-action-button" id="showConstructionGuidesButton" type="button" hidden>Show Construction Guides</button>
+                  <button class="layer-action-button" id="showMainOutlineButton" type="button" hidden>Show Main Outline</button>
+                  <button class="layer-action-button" id="showDetailedOutlineButton" type="button" hidden>Show Detailed Outline</button>
+                  <button class="layer-action-button" id="hideLessonReferenceButton" type="button">Hide Reference</button>
+                </div>
+                <div class="lesson-navigation">
+                  <button class="layer-action-button" id="previousLessonStepButton" type="button">Previous</button>
+                  <div class="lesson-secondary-actions">
+                    <button class="layer-action-button" id="toggleLessonHintButton" type="button">Show Hint</button>
+                    <button class="layer-action-button" id="saveLessonProgressButton" type="button">Save Progress</button>
+                    <button class="layer-action-button" id="resetLessonButton" type="button">Reset Lesson</button>
+                    <button class="layer-action-button" id="exitLessonButton" type="button">Exit Lesson</button>
+                  </div>
+                  <button class="button button-primary" id="nextLessonStepButton" type="button">Next</button>
+                  <button class="button button-primary" id="finishLessonButton" type="button" hidden>Finish Lesson</button>
+                </div>
+                <p class="lesson-completion-message" id="lessonCompletionMessage" role="status" aria-live="polite" hidden></p>
+              </section>
+            </section>
+            <details class="navigator-panel" id="navigatorPanel" open>
+              <summary>Mini-map navigator</summary>
+              <div class="navigator-content">
+                <canvas id="navigatorCanvas" width="240" height="160" aria-label="Canvas mini-map. Click or drag to navigate." tabindex="0"></canvas>
+                <button class="text-button" id="navigatorResetButton" type="button">Reset view</button>
+              </div>
+            </details>
+          </div>
         </section>
       </main>
-      <section class="learn-workspace" id="learnWorkspace" aria-labelledby="learnWorkspaceTitle" hidden>
-        <div class="learn-workspace-header">
-          <div>
-            <span class="eyebrow">GUIDED PRACTICE</span>
-            <h2 id="learnWorkspaceTitle">Learn to Draw</h2>
-            <p id="learnWorkspaceDescription">Choose an original starter lesson or learn from an image in My Images.</p>
-          </div>
-        </div>
-        <div class="lesson-catalog" id="lessonCatalog" aria-label="Starter drawing lessons"></div>
-        <section class="active-lesson" id="activeLesson" aria-live="polite" hidden>
-          <div class="lesson-progress-heading">
-            <div>
-              <span class="eyebrow" id="lessonProgressText">Step 1 of 6</span>
-              <h3 id="lessonStageHeading">Observe</h3>
-            </div>
-            <progress id="lessonProgressBar" max="6" value="1" aria-label="Lesson progress"></progress>
-          </div>
-          <p class="lesson-instruction" id="lessonInstruction"></p>
-          <p class="lesson-hint" id="lessonHint" hidden></p>
-          <div class="lesson-stage-actions">
-            <button class="layer-action-button" id="showOriginalButton" type="button">Show Original</button>
-            <button class="layer-action-button" id="showConstructionGuidesButton" type="button" hidden>Show Construction Guides</button>
-            <button class="layer-action-button" id="showMainOutlineButton" type="button" hidden>Show Main Outline</button>
-            <button class="layer-action-button" id="showDetailedOutlineButton" type="button" hidden>Show Detailed Outline</button>
-            <button class="layer-action-button" id="hideLessonReferenceButton" type="button">Hide Reference</button>
-          </div>
-          <div class="lesson-navigation">
-            <button class="layer-action-button" id="previousLessonStepButton" type="button">Previous</button>
-            <div class="lesson-secondary-actions">
-              <button class="layer-action-button" id="toggleLessonHintButton" type="button">Show Hint</button>
-              <button class="layer-action-button" id="saveLessonProgressButton" type="button">Save Progress</button>
-              <button class="layer-action-button" id="resetLessonButton" type="button">Reset Lesson</button>
-              <button class="layer-action-button" id="exitLessonButton" type="button">Exit Lesson</button>
-            </div>
-            <button class="button button-primary" id="nextLessonStepButton" type="button">Next</button>
-            <button class="button button-primary" id="finishLessonButton" type="button" hidden>Finish Lesson</button>
-          </div>
-          <p class="lesson-completion-message" id="lessonCompletionMessage" role="status" aria-live="polite" hidden></p>
-        </section>
-      </section>
       <section class="tracing-workbench" id="tracingWorkbench" aria-labelledby="tracingDialogTitle" hidden>
         <div class="tracing-workbench-header">
           <div>
