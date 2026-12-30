@@ -863,6 +863,19 @@ a:focus-visible {
   font-size: 9px;
 }
 
+.canvas-history-button {
+  min-height: 34px;
+  padding: 0 9px;
+  white-space: nowrap;
+}
+
+.viewport-divider {
+  align-self: stretch;
+  width: 1px;
+  margin: 0 3px;
+  background: #e8e4dc;
+}
+
 .viewport-button:hover:not(:disabled) {
   border-color: #e8aa9b;
   background: #fffaf7;
@@ -980,9 +993,10 @@ a:focus-visible {
 }
 
 .navigator-panel {
-  align-self: flex-end;
-  width: min(100%, 230px);
-  margin-top: 2px;
+  align-self: start;
+  width: 230px;
+  max-width: 100%;
+  margin-top: 0;
   border: 1px solid #ebe7df;
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.56);
@@ -1271,10 +1285,18 @@ footer {
   font-weight: 600;
 }
 
+.canvas-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 230px;
+  align-items: start;
+  gap: 12px;
+  margin-top: 10px;
+}
+
 .learn-workspace {
-  width: min(940px, 100%);
-  margin: 0 auto 22px;
-  padding: 22px;
+  min-width: 0;
+  margin: 0;
+  padding: 15px;
   border: 1px solid rgba(89, 84, 76, 0.13);
   border-radius: 16px;
   background: #fffdf9;
@@ -1591,6 +1613,14 @@ footer {
 }
 
 @media (max-width: 680px) {
+  .canvas-panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .navigator-panel {
+    width: min(100%, 230px);
+  }
+
   .tracing-workbench {
     padding: 16px;
   }

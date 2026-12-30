@@ -326,6 +326,9 @@
               <p>There are no wrong lines here.</p>
             </div>
             <div class="viewport-controls" role="group" aria-label="Canvas navigation">
+              <button class="viewport-button canvas-history-button" id="canvasUndoButton" type="button" title="Undo (Ctrl+Z)" aria-label="Undo">↶ Undo</button>
+              <button class="viewport-button canvas-history-button" id="canvasRedoButton" type="button" title="Redo (Ctrl+Y)" aria-label="Redo">↷ Redo</button>
+              <span class="viewport-divider" aria-hidden="true"></span>
               <button class="viewport-button" id="zoomOutButton" type="button" aria-label="Zoom out" title="Zoom out">−</button>
               <output class="zoom-value" id="zoomValue" aria-live="polite">100%</output>
               <button class="viewport-button" id="zoomInButton" type="button" aria-label="Zoom in" title="Zoom in">+</button>
@@ -351,15 +354,7 @@
             <p>Tip: Hold and drag to draw. Hold Space and drag to pan. Ctrl/Command + wheel zooms.</p>
             <span id="canvasMessage" role="status" aria-live="polite"></span>
           </div>
-          <details class="navigator-panel" id="navigatorPanel" open>
-            <summary>Mini-map navigator</summary>
-            <div class="navigator-content">
-              <canvas id="navigatorCanvas" width="240" height="160" aria-label="Canvas mini-map. Click or drag to navigate." tabindex="0"></canvas>
-              <button class="text-button" id="navigatorResetButton" type="button">Reset view</button>
-            </div>
-          </details>
-        </section>
-      </main>
+          <div class="canvas-panels">
       <section class="learn-workspace" id="learnWorkspace" aria-labelledby="learnWorkspaceTitle" hidden>
         <div class="learn-workspace-header">
           <div>
@@ -400,6 +395,17 @@
           <p class="lesson-completion-message" id="lessonCompletionMessage" role="status" aria-live="polite" hidden></p>
         </section>
       </section>
+          <details class="navigator-panel" id="navigatorPanel" open>
+            <summary>Mini-map navigator</summary>
+            <div class="navigator-content">
+              <canvas id="navigatorCanvas" width="240" height="160" aria-label="Canvas mini-map. Click or drag to navigate." tabindex="0"></canvas>
+              <button class="text-button" id="navigatorResetButton" type="button">Reset view</button>
+            </div>
+          </details>
+          </div>
+
+        </section>
+      </main>
       <section class="tracing-workbench" id="tracingWorkbench" aria-labelledby="tracingDialogTitle" hidden>
         <div class="tracing-workbench-header">
           <div>
