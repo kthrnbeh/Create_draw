@@ -118,6 +118,8 @@ const lessonGuideContext = getCanvasContext(lessonGuideCanvas);
 const exportWithReferenceButton = getRequiredElement("#exportWithReferenceButton");
 const undoButton = getRequiredElement("#undoButton");
 const redoButton = getRequiredElement("#redoButton");
+const canvasUndoButton = getRequiredElement("#canvasUndoButton");
+const canvasRedoButton = getRequiredElement("#canvasRedoButton");
 const clearActiveLayerButton = getRequiredElement("#clearActiveLayerButton");
 const clearAllArtworkButton = getRequiredElement("#clearAllArtworkButton");
 const clearConfirmation = getRequiredElement("#clearConfirmation");
@@ -265,6 +267,8 @@ function updateHistoryButtons() {
     const isBusy = isFilling || isHistoryRestoring || isProjectLoading;
     undoButton.disabled = isBusy || historyIndex <= 0;
     redoButton.disabled = isBusy || historyIndex >= history.length - 1;
+    canvasUndoButton.disabled = undoButton.disabled;
+    canvasRedoButton.disabled = redoButton.disabled;
     clearActiveLayerButton.disabled = isBusy;
     clearAllArtworkButton.disabled = isBusy;
     confirmClearAllArtworkButton.disabled = isBusy;
@@ -2406,6 +2410,14 @@ undoButton.addEventListener("click", () => {
         void restoreCanvas(historyIndex - 1);
 });
 redoButton.addEventListener("click", () => {
+    if (historyIndex < history.length - 1)
+        void restoreCanvas(historyIndex + 1);
+});
+canvasUndoButton.addEventListener("click", () => {
+    if (historyIndex > 0)
+        void restoreCanvas(historyIndex - 1);
+});
+canvasRedoButton.addEventListener("click", () => {
     if (historyIndex < history.length - 1)
         void restoreCanvas(historyIndex + 1);
 });
